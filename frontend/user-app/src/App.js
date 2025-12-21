@@ -38,7 +38,7 @@ const App = () => {
       if (response.ok) {
         const result = await response.json()
         console.log("Success", result)
-        alert("Text received by server!")
+        //alert("Text received by server!")
         setInputText("")
         seeMessages()
       }
@@ -53,11 +53,25 @@ const App = () => {
     }
   }
 
+  const deleteMessage = async (id) => {
+    const res = await fetch(`/api/messages/${id}`, {
+      method: "DELETE"
+    })
+
+    if (res.ok) {
+      setMessage(prev => prev.filter(msg => msg.id !== id))
+    }
+
+    else {
+      console.error("Failed to delete message")
+    }
+  }
+
   return (
     <div>
-      <button onClick={toggleUsers}>
+      {/* <button onClick={toggleUsers}>
         {showUsers ? "Hide Users" : "Show Users"}
-      </button>
+      </button> */}
 
       <button onClick={seeMessages}>
         Load Messages
@@ -83,7 +97,7 @@ const App = () => {
           <div
             key={msg.id}
             style={{
-              border: "1px solid green",
+              border: "2px solid lightblue",
               width: "500px",
               marginTop: "10px",
               padding: "8px",
@@ -91,12 +105,27 @@ const App = () => {
           >
             <p>{msg.text}</p>
             <small>{msg.created_at}</small>
+            
+            <br />
+
+            <button onClick={() => deleteMessage(msg.id)}
+              style={{
+                marginTop: "5px",
+                backgroundColor: "hotpink",
+                color: "white",
+                border: "none",
+                padding: "5px 10px",
+                cursor: "pointer",
+              }}
+            >
+              Delete
+            </button>
           </div>
         ))}
       </div>
 
       {/* Users */}
-      {showUsers &&
+      {/* {showUsers &&
         user.map((user) => (
           <div
             key={user.id}
@@ -106,7 +135,7 @@ const App = () => {
             <h1>Username: {user.username}</h1>
             <h1>Email: {user.email}</h1>
           </div>
-        ))}
+        ))} */}
     </div>
   )
 }
